@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: resiliencia-banca
+  main:
+     web-application-type: reactive
   profiles:
     active: default
 
@@ -34,7 +36,7 @@ resilience4j:
         retryExceptions:
           - java.io.IOException
           - java.util.concurrent.TimeoutException
-          - org.springframework.web.reactive.function.client.WebClientResponseException$ServiceUnavailable
+          - org.springframework.web.reactive.function.client.WebClientResponseException
         enableExponentialBackoff: true
         exponentialBackoffMultiplier: 2
         ignoreExceptions:
@@ -58,8 +60,9 @@ resilience4j:
       default:
         failureRateThreshold: 50
         waitDurationInOpenState: 30s
-        ringBufferSizeInHalfOpenState: 10
-        ringBufferSizeInClosedState: 100
+        permittedNumberOfCallsInHalfOpenState: 10
+        slidingWindowSize: 100
+        slidingWindowType: COUNT_BASED
         recordExceptions:
           - java.io.IOException
           - java.util.concurrent.TimeoutException
@@ -69,16 +72,18 @@ resilience4j:
       paymentService:
         failureRateThreshold: 40
         waitDurationInOpenState: 60s
-        ringBufferSizeInHalfOpenState: 15
-        ringBufferSizeInClosedState: 200
+        slidingWindowType: COUNT_BASED
+        permittedNumberOfCallsInHalfOpenState: 15
+        slidingWindowSize: 200
         recordExceptions:
           - java.io.IOException
           - java.util.concurrent.TimeoutException
       accountService:
         failureRateThreshold: 60
         waitDurationInOpenState: 20s
-        ringBufferSizeInHalfOpenState: 8
-        ringBufferSizeInClosedState: 50
+        slidingWindowType: COUNT_BASED
+        permittedNumberOfCallsInHalfOpenState: 8
+        slidingWindowSize: 50
 
   bulkhead:
     instances:

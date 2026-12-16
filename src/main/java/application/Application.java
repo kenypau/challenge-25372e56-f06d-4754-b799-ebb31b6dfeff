@@ -1,16 +1,13 @@
 // TODO(reto): archivo stubbeado; implementa los cuerpos.
 package application;
 
-import application.service.RetryService;
-import application.service.CircuitBreakerService;
 import application.service.BulkheadService;
+import application.service.CircuitBreakerService;
 import application.service.RateLimiterService;
-import infrastructure.adapter.FallbackClient;
+import application.service.RetryService;
 import domain.model.Response;
 import domain.model.RetryConfig;
-import domain.model.CircuitBreakerConfig;
-import domain.model.BulkheadConfig;
-import domain.model.RateLimiterConfig;
+import infrastructure.adapter.FallbackClient;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"application", "domain", "infrastructure"})
 @RestController
 @RequestMapping("/api/resilience")
 public class Application {

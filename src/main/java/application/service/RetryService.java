@@ -4,15 +4,10 @@ package application.service;
 import domain.model.Response;
 import domain.model.RetryConfig;
 import domain.port.FallbackService;
-import io.github.resilience4j.retry.Retry;
-import io.github.resilience4j.retry.RetryConfig as ResilienceRetryConfig;
-import io.github.resilience4j.retry.RetryEvent;
-import io.github.resilience4j.reactor.retry.RetryOperator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
-import reactor.core.publisher.Flux;
 
 import java.time.Duration;
 import java.util.function.Supplier;

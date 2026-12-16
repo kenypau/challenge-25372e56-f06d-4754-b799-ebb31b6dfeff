@@ -4,14 +4,10 @@ package com.example.reto.application.service;
 import domain.model.CircuitBreakerConfig;
 import domain.model.Response;
 import domain.port.FallbackService;
-import io.github.resilience4j.circuitbreaker.CircuitBreaker;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Mono;
 
-import java.time.Duration;
 import java.util.function.Supplier;
 
 public class CircuitBreakerService {

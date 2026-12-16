@@ -4,11 +4,7 @@ package application.service;
 import domain.model.CircuitBreakerConfig;
 import domain.model.Response;
 import domain.port.FallbackService;
-import io.github.resilience4j.circuitbreaker.CircuitBreaker;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerEvent;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerState;
-import io.github.resilience4j.reactor.circuitbreaker.operator.CircuitBreakerOperator;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

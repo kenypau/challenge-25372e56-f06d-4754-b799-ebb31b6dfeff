@@ -3,17 +3,16 @@ package application.service;
 
 import domain.model.RateLimiterConfig;
 import domain.model.Response;
-import io.github.resilience4j.ratelimiter.RateLimiter;
-import io.github.resilience4j.ratelimiter.RateLimiterConfig;
 import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
-import io.github.resilience4j.reactor.ratelimiter.operator.RateLimiterOperator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 import java.util.function.Supplier;
 
+@Service
 public class RateLimiterService {
 
     private static final Logger log = LoggerFactory.getLogger(RateLimiterService.class);
@@ -23,10 +22,11 @@ public class RateLimiterService {
     private final RateLimiterRegistry rateLimiterRegistry;
 
     public RateLimiterService() {
-        this.rateLimiterRegistry = RateLimiterRegistry.of(RateLimiterConfig.custom()
-                .limitForPeriod(100)
-                .limitRefreshPeriod(Duration.ofSeconds(1))
-                .build());
+        this.rateLimiterRegistry = RateLimiterRegistry.of(
+                io.github.resilience4j.ratelimiter.RateLimiterConfig.custom()
+                        .limitForPeriod(100)
+                        .limitRefreshPeriod(Duration.ofSeconds(1))
+                        .build());
     }
 
     public Mono<Response> executeWithRateLimit(Supplier<Mono<Response>> operation, RateLimiterConfig config) {

@@ -4,15 +4,12 @@ package com.example.reto.application.service;
 import com.example.reto.domain.model.BulkheadConfig;
 import com.example.reto.domain.model.Response;
 import io.github.resilience4j.bulkhead.Bulkhead;
-import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.bulkhead.BulkheadRegistry;
-import io.github.resilience4j.reactor.bulkhead.operator.BulkheadOperator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
-import java.time.Duration;
 import java.util.function.Supplier;
 
 @Service
@@ -48,7 +45,7 @@ public class BulkheadService {
     }
 
     public void removeBulkhead(String name) {
-        bulkheadRegistry.removeBulkhead(name);
+        bulkheadRegistry.remove(name);
     }
 
     public boolean isBulkheadAvailable(String name) {

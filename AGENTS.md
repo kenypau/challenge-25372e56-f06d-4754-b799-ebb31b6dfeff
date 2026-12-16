@@ -156,7 +156,7 @@ Limpieza opcional: el proyecto compila igual con ellos.
 - `src/main/java/application/service/CircuitBreakerService.java`
 - `src/main/java/application/service/BulkheadService.java`
 - `src/main/java/application/service/RateLimiterService.java`
-- `src/main/java/resources/application.yml`
+- `src/main/resources/application.yml`
 - `src/main/java/Application.java`
 - `src/main/java/com/example/reto/application/service/RetryService.java`
 - `src/main/java/com/example/reto/application/service/CircuitBreakerService.java`
