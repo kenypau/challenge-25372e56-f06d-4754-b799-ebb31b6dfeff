@@ -1,8 +1,10 @@
 // TODO(reto): archivo stubbeado; implementa los cuerpos.
 package domain.model;
 
+import java.io.IOException;
 import java.time.Duration;
 import java.util.Objects;
+import java.util.concurrent.TimeoutException;
 
 public record RetryConfig(
         int maxAttempts,
@@ -20,6 +22,10 @@ public record RetryConfig(
     }
 
     public static RetryConfig defaultConfig() {
-      throw new UnsupportedOperationException("TODO(reto): defaultConfig");
+        return new RetryConfig(
+                3,
+                Duration.ofMillis(500),
+                new Class[]{IOException.class, TimeoutException.class, RuntimeException.class}
+        );
     }
 }
