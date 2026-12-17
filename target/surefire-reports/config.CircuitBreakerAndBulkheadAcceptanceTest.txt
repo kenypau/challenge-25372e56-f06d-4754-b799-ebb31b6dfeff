@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: config.CircuitBreakerAndBulkheadAcceptanceTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.292 s -- in config.CircuitBreakerAndBulkheadAcceptanceTest
